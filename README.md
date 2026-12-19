@@ -4,7 +4,7 @@
 ## 10. Implementation of programs using pointer arithmetic.
 # Ex.No:21
   Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
-# Date : 
+# Date : 19.12.2026
 # Aim:
  To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
 # Algorithm:
@@ -39,7 +39,30 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapv(int x, int y) { int temp; temp = x; x = y; y = temp;
+
+printf("Inside swapv: a = %d, b = %d\n", x, y);
+}
+
+void swapr(int *x, int *y) { int temp; temp = *x; *x = *y; *y = temp; }
+
+int main() { int a = 10, b = 20;
+
+printf("Before swapv: a = %d, b = %d\n", a, b);
+swapv(a, b);
+printf("After swapv: a = %d, b = %d\n", a, b);
+
+printf("Before swapr: a = %d, b = %d\n", a, b);
+swapr(&a, &b);
+printf("After swapr: a = %d, b = %d\n", a, b);
+
+return 0;
+}
 # Output:
+<img width="194" height="86" alt="image" src="https://github.com/user-attachments/assets/ecef01c7-072e-4f67-b3dc-c8af781a0d42" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -48,7 +71,7 @@
 # IAPR-5- Module 5 - FoC
 # Ex.No:22
   Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
-# Date : 
+# Date : 19.12.2026
 # Aim:
   To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
 # Algorithm:
@@ -77,7 +100,27 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibo(int x) { if (x == 0 || x == 1) return x; else return fibo(x - 1) + fibo(x - 2); }
+
+int main() { int n, i;
+
+printf("Enter number of terms: ");
+scanf("%d", &n);
+
+printf("Fibonacci Series:\n");
+
+for (i = 0; i < n; i++)
+{
+    printf("%d ", fibo(i));
+}
+
+return 0;
+}
 # Output:
+<img width="177" height="75" alt="image" src="https://github.com/user-attachments/assets/92f6a1ae-ac08-4f18-9e67-30b2237b064f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -86,7 +129,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:23
    Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
-# Date : 
+# Date : 19.12.2026
 # Aim:
   To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
 # Algorithm:
@@ -119,7 +162,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit) { if (cur > limit) return;
+
+printf("%d ", cur);
+
+printEvenOdd(cur + 2, limit);
+}
+
+int main() { int lowerLimit, upperLimit;
+
+printf("Enter lower limit: ");
+scanf("%d", &lowerLimit);
+
+printf("Enter upper limit: ");
+scanf("%d", &upperLimit);
+
+printf("Numbers are:\n");
+
+printEvenOdd(lowerLimit, upperLimit);
+
+return 0;
+}
 # Output:
+<img width="158" height="69" alt="image" src="https://github.com/user-attachments/assets/8e27b83b-4ef0-4d85-a1a3-ed6717586850" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -128,7 +196,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:24
    Implement a C program that dynamically allocates memory using calloc(), accepts integer inputs from the user, computes their sum, and prints the sum.
-# Date : 
+# Date : 19.12.2026
 # Aim:
   To implement a C program that dynamically allocates memory for an array of integers using calloc(), accepts elements from the user, computes their sum, and displays the sum.
 # Algorithm:
@@ -161,7 +229,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *ptr;
+    int n, i, sum = 0;
+
+    // Read number of integers
+    printf("Enter the number of integers: ");
+    scanf("%d", &n);
+
+    // Allocate memory using calloc()
+    ptr = (int *)calloc(n, sizeof(int));
+
+    // Check memory allocation
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed!");
+        return 1;
+    }
+
+    // Read integers
+    printf("Enter %d integers:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", ptr + i);
+    }
+
+    // Calculate sum using pointers
+    for (i = 0; i < n; i++)
+    {
+        sum = sum + *(ptr + i);
+    }
+
+    // Display sum
+    printf("Sum = %d\n", sum);
+
+    // Free allocated memory
+    free(ptr);
+
+    return 0;
+}
+
 # Output:
+<img width="236" height="139" alt="image" src="https://github.com/user-attachments/assets/294e80c2-6b58-44e4-b19b-f31f2baf54d5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +313,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit) { if (cur > limit) return;
+
+printf("%d ", cur);
+
+printEvenOdd(cur + 2, limit);
+}
+
+int main() { int lowerLimit, upperLimit;
+
+printf("Enter lower limit: ");
+scanf("%d", &lowerLimit);
+
+printf("Enter upper limit: ");
+scanf("%d", &upperLimit);
+
+printf("Numbers are:\n");
+
+printEvenOdd(lowerLimit, upperLimit);
+
+return 0;
+}
 # Output:
+<img width="162" height="65" alt="image" src="https://github.com/user-attachments/assets/58932cdb-5594-46f3-9d23-c86fcffbaf5b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
